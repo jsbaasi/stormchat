@@ -1,0 +1,206 @@
+diff --git a/lib/config/themes.dart b/lib/config/themes.dart
+index c8a153f..fbe2d38 100644
+--- a/lib/config/themes.dart
++++ b/lib/config/themes.dart
+@@ -4,7 +4,7 @@
+ // SPDX-License-Identifier: AGPL-3.0-or-later
+ 
+ import 'package:fluffychat/config/app_config.dart';
+-import 'package:fluffychat/config/setting_keys.dart';
++import 'package:fluffychat/config/sb.dart';
+ import 'package:flutter/services.dart';
+ import 'package:material_ui/material_ui.dart';
+ 
+@@ -45,16 +45,14 @@ abstract class FluffyThemes {
+     Brightness brightness, [
+     Color? seed,
+   ]) {
+-    final colorScheme = ColorScheme.fromSeed(
+-      brightness: brightness,
+-      seedColor: seed ?? Color(AppSettings.colorSchemeSeedInt.value),
+-      dynamicSchemeVariant: DynamicSchemeVariant.rainbow,
+-    );
++    brightness = Brightness.dark;
++    const colorScheme = sbColorScheme;
+     final isColumnMode = FluffyThemes.isColumnMode(context);
+     final dividerColor = brightness == Brightness.dark
+         ? colorScheme.surfaceContainerHighest
+         : colorScheme.surfaceContainer;
+-    return ThemeData(
++    return sbTheme(ThemeData(
++      fontFamily: Sb.font,
+       // Only registered in screenshot tests, which have no system font fallback.
+       fontFamilyFallback: const ['NotoColorEmoji'],
+       visualDensity: VisualDensity.standard,
+@@ -139,7 +137,7 @@ abstract class FluffyThemes {
+           ),
+         ),
+       ),
+-    );
++    ));
+   }
+ }
+ 
+@@ -157,9 +155,5 @@ extension BubbleColorTheme on ThemeData {
+       ? colorScheme.onPrimary
+       : colorScheme.onPrimaryContainer;
+ 
+-  Color get secondaryBubbleColor => HSLColor.fromColor(
+-    brightness == Brightness.light
+-        ? colorScheme.tertiary
+-        : colorScheme.tertiaryContainer,
+-  ).withSaturation(0.5).toColor();
++  Color get secondaryBubbleColor => colorScheme.tertiaryContainer;
+ }
+diff --git a/lib/pages/settings_style/settings_style_view.dart b/lib/pages/settings_style/settings_style_view.dart
+index 28a2a73..9c05fa4 100644
+--- a/lib/pages/settings_style/settings_style_view.dart
++++ b/lib/pages/settings_style/settings_style_view.dart
+@@ -5,13 +5,11 @@
+ 
+ import 'dart:ui';
+ 
+-import 'package:dynamic_color/dynamic_color.dart';
+ import 'package:fluffychat/config/setting_keys.dart';
+ import 'package:fluffychat/config/themes.dart';
+ import 'package:fluffychat/l10n/l10n.dart';
+ import 'package:fluffychat/pages/chat/events/state_message.dart';
+ import 'package:fluffychat/utils/account_config.dart';
+-import 'package:fluffychat/utils/color_value.dart';
+ import 'package:fluffychat/widgets/avatar.dart';
+ import 'package:fluffychat/widgets/layouts/max_width_body.dart';
+ import 'package:fluffychat/widgets/matrix.dart';
+@@ -31,7 +29,6 @@ class SettingsStyleView extends StatelessWidget {
+   Widget build(BuildContext context) {
+     final theme = Theme.of(context);
+ 
+-    const colorPickerSize = 32.0;
+     final client = Matrix.of(context).client;
+     return Scaffold(
+       appBar: AppBar(
+@@ -44,99 +41,6 @@ class SettingsStyleView extends StatelessWidget {
+         child: Column(
+           crossAxisAlignment: .stretch,
+           children: [
+-            Padding(
+-              padding: const EdgeInsets.all(12.0),
+-              child: SegmentedButton<ThemeMode>(
+-                selected: {controller.currentTheme},
+-                onSelectionChanged: (selected) =>
+-                    controller.switchTheme(selected.single),
+-                segments: [
+-                  ButtonSegment(
+-                    value: ThemeMode.light,
+-                    label: Text(L10n.of(context).lightTheme),
+-                    icon: const Icon(Icons.light_mode_outlined),
+-                  ),
+-                  ButtonSegment(
+-                    value: ThemeMode.dark,
+-                    label: Text(L10n.of(context).darkTheme),
+-                    icon: const Icon(Icons.dark_mode_outlined),
+-                  ),
+-                  ButtonSegment(
+-                    value: ThemeMode.system,
+-                    label: Text(L10n.of(context).systemTheme),
+-                    icon: const Icon(Icons.auto_mode_outlined),
+-                  ),
+-                ],
+-              ),
+-            ),
+-            Divider(color: theme.dividerColor),
+-            ListTile(
+-              title: Text(
+-                L10n.of(context).setColorTheme,
+-                style: TextStyle(
+-                  color: theme.colorScheme.secondary,
+-                  fontWeight: FontWeight.bold,
+-                ),
+-              ),
+-            ),
+-            DynamicColorBuilder(
+-              builder: (light, dark) {
+-                final systemColor =
+-                    Theme.of(context).brightness == Brightness.light
+-                    ? light?.primary
+-                    : dark?.primary;
+-                final colors = [null, AppConfig.chatColor, ...Colors.primaries];
+-                if (systemColor == null) {
+-                  colors.remove(null);
+-                }
+-                return GridView.builder(
+-                  shrinkWrap: true,
+-                  physics: NeverScrollableScrollPhysics(),
+-                  gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+-                    maxCrossAxisExtent: 64,
+-                  ),
+-                  itemCount: colors.length,
+-                  itemBuilder: (context, i) {
+-                    final color = colors[i];
+-                    return Padding(
+-                      padding: const EdgeInsets.all(12.0),
+-                      child: Tooltip(
+-                        message: color == null
+-                            ? L10n.of(context).systemTheme
+-                            : '#${color.hexValue.toRadixString(16).toUpperCase()}',
+-                        child: InkWell(
+-                          borderRadius: BorderRadius.circular(colorPickerSize),
+-                          onTap: () => controller.setChatColor(color),
+-                          child: Material(
+-                            color: color ?? systemColor,
+-                            elevation: 6,
+-                            borderRadius: BorderRadius.circular(
+-                              colorPickerSize,
+-                            ),
+-                            child: SizedBox(
+-                              width: colorPickerSize,
+-                              height: colorPickerSize,
+-                              child: controller.currentColor == color
+-                                  ? Center(
+-                                      child: Icon(
+-                                        Icons.check,
+-                                        size: 16,
+-                                        color: Theme.of(
+-                                          context,
+-                                        ).colorScheme.onPrimary,
+-                                      ),
+-                                    )
+-                                  : null,
+-                            ),
+-                          ),
+-                        ),
+-                      ),
+-                    );
+-                  },
+-                );
+-              },
+-            ),
+-            Divider(color: theme.dividerColor),
+             ListTile(
+               title: Text(
+                 L10n.of(context).messagesStyle,
+diff --git a/lib/widgets/theme_builder.dart b/lib/widgets/theme_builder.dart
+index 8628608..6842e58 100644
+--- a/lib/widgets/theme_builder.dart
++++ b/lib/widgets/theme_builder.dart
+@@ -37,7 +37,7 @@ class ThemeController extends State<ThemeBuilder> {
+   ThemeMode? _themeMode;
+   Color? _primaryColor;
+ 
+-  ThemeMode get themeMode => _themeMode ?? ThemeMode.system;
++  ThemeMode get themeMode => ThemeMode.dark;
+ 
+   Color? get primaryColor => _primaryColor;
+ 
+diff --git a/lib/pages/chat_list/start_chat_fab.dart b/lib/pages/chat_list/start_chat_fab.dart
+index d365f05..ec1adee 100644
+--- a/lib/pages/chat_list/start_chat_fab.dart
++++ b/lib/pages/chat_list/start_chat_fab.dart
+@@ -16,8 +16,6 @@ class StartChatFab extends StatelessWidget {
+   Widget build(BuildContext context) {
+     return FloatingActionButton.extended(
+       heroTag: 'start_chat_fab',
+-      backgroundColor: Theme.of(context).colorScheme.primary,
+-      foregroundColor: Theme.of(context).colorScheme.onPrimary,
+       onPressed: () => context.go('/rooms/newprivatechat'),
+       extendedIconLabelSpacing: extended ? 10 : 0,
+       extendedPadding: extended

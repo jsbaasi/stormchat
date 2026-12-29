@@ -1,0 +1,14 @@
+Categories:
+  - Chat
+License: AGPL-3.0-or-later
+AuthorName: jsbaasi
+SourceCode: https://github.com/jsbaasi/stormchat
+Name: Stormchat
+Summary: Matrix chat for chat.stormblessed.fr
+Description: |-
+  FluffyChat with the look of stormblessed.fr, set up for its server.
+
+  * Encrypted chats, spaces, calls and voice messages.
+  * Notifications through UnifiedPush, no Google needed. They go away once you've read the message somewhere else.
+AutoUpdateMode: None
+UpdateCheckMode: None

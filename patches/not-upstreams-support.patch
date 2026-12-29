@@ -1,0 +1,38 @@
+diff --git a/lib/pages/chat_list/client_chooser_button.dart b/lib/pages/chat_list/client_chooser_button.dart
+index 3c458cd..876ec10 100644
+--- a/lib/pages/chat_list/client_chooser_button.dart
++++ b/lib/pages/chat_list/client_chooser_button.dart
+@@ -81,16 +81,6 @@ class ClientChooserButton extends StatelessWidget {
+           ],
+         ),
+       ),
+-      PopupMenuItem(
+-        value: SettingsAction.support,
+-        child: Row(
+-          children: [
+-            Icon(Icons.favorite, color: Colors.red),
+-            const SizedBox(width: 18),
+-            Text(L10n.of(context).supportFluffyChat),
+-          ],
+-        ),
+-      ),
+       const PopupMenuDivider(),
+       for (final bundle in bundles) ...[
+         if (matrix.accountBundles[bundle]!.length != 1 ||
+diff --git a/lib/pages/settings_security/settings_security_view.dart b/lib/pages/settings_security/settings_security_view.dart
+index ad485a8..8fad22c 100644
+--- a/lib/pages/settings_security/settings_security_view.dart
++++ b/lib/pages/settings_security/settings_security_view.dart
+@@ -79,12 +79,6 @@ class SettingsSecurityView extends StatelessWidget {
+                     subtitle: L10n.of(context).sendReadReceiptsDescription,
+                     setting: AppSettings.sendPublicReadReceipts,
+                   ),
+-                  SettingsSwitchListTile.adaptive(
+-                    title: L10n.of(context).shareCrashReports,
+-                    subtitle: L10n.of(context).shareCrashReportsDescription,
+-                    setting: AppSettings.autoSendErrorReports,
+-                    defaultValue: false,
+-                  ),
+                   ListTile(
+                     trailing: const Icon(Icons.chevron_right_outlined),
+                     title: Text(L10n.of(context).blockedUsers),
