@@ -56,7 +56,6 @@ jobs:
           printf 'storePassword=%s\nkeyPassword=%s\nkeyAlias=stormchat\nstoreFile=../release.p12\n' \
             "$PASSWORD" "$PASSWORD" > build/android/key.properties
 
-      # one phone architecture, as all four together is over github's 100 MB a file
       - name: Build
         if: github.ref == 'refs/heads/main'
         working-directory: build
@@ -64,7 +63,17 @@ jobs:
           flutter build apk --release --target-platform android-arm64 \
             --build-name "$(sed 's/^v//' ../UPSTREAM)-$GITHUB_RUN_NUMBER" \
             --build-number "$GITHUB_RUN_NUMBER"
-          ls -l build/app/outputs/flutter-apk/app-release.apk
+          apk=build/app/outputs/flutter-apk/app-release.apk
+          ls -l $apk
+          unzip -v $apk | sort -k3 -n -r | sed -n 2,12p
+          [ "$(stat -c %s $apk)" -lt 100000000 ]
+
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main'
+        with:
+          name: apk
+          path: build/build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 7
 
       - uses: actions/setup-python@v7
         if: github.ref == 'refs/heads/main'

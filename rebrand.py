@@ -57,6 +57,8 @@ edit(
     "android/app/build.gradle.kts",
     ('applicationId = "chat.fluffy.fluffychat"', f'applicationId = "{SCHEME}"'),
     ('listOf("armeabi-v7a", "arm64-v8a", "x86_64", "x86")', 'listOf("arm64-v8a")'),
+    # compresses the native libraries, the apk is over github's 100 MB a file without it
+    ("    buildTypes {\n", "    packaging { jniLibs { useLegacyPackaging = true } }\n\n    buildTypes {\n"),
 )
 edit("lib/utils/start_push_foreground_service.dart", ("'FluffyChat'", "'Stormchat'"))
 edit("lib/pages/bootstrap/view_model/bootstrap_view_model.dart", ("FluffyChat-Recovery-Key", "Stormchat-Recovery-Key"))

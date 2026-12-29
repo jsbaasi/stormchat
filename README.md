@@ -30,7 +30,7 @@ it isn't a fork. `UPSTREAM` is the fluffychat version, and `prepare.sh` makes `b
 
 - a push to main tests, signs and publishes it (`.github/workflows/build.yml`), the version code is the run number
 - `jsbaasi/fdroid` is shared with stormreader, `fdroid/publish.sh` adds to what's there. its `config.yml` is a copy of stormreader's
-- 64 bit arm only: with all four architectures the apk is over github's 100 MB a file
+- github takes 100 MB a file, so it's 64 bit arm only and its native libraries are compressed. the build stops if it's over
 - signing key: `Stormchat release key` in rbw, the notes are the `.p12` in base64. without it the app on my phone can't be updated, only reinstalled
 - this repo is public as the licence (agpl) asks for the source of a published build
 
