@@ -37,5 +37,5 @@ it isn't a fork. `UPSTREAM` is the fluffychat version, and `prepare.sh` makes `b
 ## decisions
 
 - app id is `fr.stormblessed.chat`, so it can be installed next to fluffychat
-- signing in goes back to `fr.stormblessed.chat.auth:/login`. it has to start with the site's name backwards, matrix asks for that
+- signing in goes back to `fr.stormblessed.chat.auth:/login`. it has to start with the site's name backwards, matrix asks for that. every address it gives, the logo's too, has to be on `chat.stormblessed.fr` or the server refuses to sign in
 - push is unifiedpush only, there's no google in the build

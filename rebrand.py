@@ -43,7 +43,7 @@ edit(
     ("'matrix.org'", "'matrix.stormblessed.fr'"),
     ("'chat.fluffy.preset_homeserver', ''", "'chat.fluffy.preset_homeserver', 'matrix.stormblessed.fr'"),
     ("'https://fluffychat.im'", f"'{SITE}'"),
-    ("https://fluffychat.im/assets/favicon.png", "https://design.stormblessed.fr/static/chat.png"),
+    ("https://fluffychat.im/assets/favicon.png", f"{SITE}/stormblessed/static/chat.png"),
     ("https://fluffychat.im/privacy", SITE),
     ("https://fluffychat.im/tos", SITE),
 )
