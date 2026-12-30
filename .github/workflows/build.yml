@@ -6,7 +6,8 @@ on:
   pull_request:
   push:
     branches: [main]
-    paths-ignore: ['**.md']
+    # what the app is made of. run it by hand for anything else
+    paths: [UPSTREAM, prepare.sh, rebrand.py, 'patches/**', 'overlay/**', 'fdroid/**']
   workflow_dispatch:
 
 concurrency:
@@ -20,6 +21,7 @@ defaults:
     shell: bash
 
 env:
+  GRADLE_OPTS: -Dorg.gradle.caching=true
   APP_ID: fr.stormblessed.chat
   SITE_REPO: jsbaasi/fdroid
 
@@ -33,6 +35,8 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+      # keeps gradle's downloads and what it's compiled. saved on main only
+      - uses: gradle/actions/setup-gradle@v5
       - uses: subosito/flutter-action@v2
         with:
           flutter-version-file: build/.fvmrc
@@ -56,8 +60,9 @@ jobs:
           printf 'storePassword=%s\nkeyPassword=%s\nkeyAlias=stormchat\nstoreFile=../release.p12\n' \
             "$PASSWORD" "$PASSWORD" > build/android/key.properties
 
+      # by hand on a branch it builds with the debug key and publishes nothing
       - name: Build
-        if: github.ref == 'refs/heads/main'
+        if: github.event_name != 'pull_request'
         working-directory: build
         run: |
           flutter build apk --release --target-platform android-arm64 \
