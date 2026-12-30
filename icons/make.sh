@@ -46,3 +46,9 @@ for d in drawable drawable-v21 drawable-night drawable-night-v21; do
 done
 draw 500 1 "$accent" "$bg" overlay/assets/logo/mini/logo_mini.png
 draw 500 1 white none overlay/assets/logo/mini/logo_mono_mini.png
+# macos wants room round the icon
+mac=overlay/macos/Runner/Assets.xcassets/AppIcon.appiconset
+for size in 16 32 64 128 256 512 1024; do
+  draw "$(echo "$size * 0.8 / 1" | bc)" 1 "$accent" "$bg" "$mac/app_icon_$size.png"
+  magick "$mac/app_icon_$size.png" -background none -gravity center -extent "${size}x${size}" -strip "PNG32:$mac/app_icon_$size.png"
+done

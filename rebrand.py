@@ -60,6 +60,13 @@ edit(
     # compresses the native libraries, the apk is over github's 100 MB a file without it
     ("    buildTypes {\n", "    packaging { jniLibs { useLegacyPackaging = true } }\n\n    buildTypes {\n"),
 )
+edit(
+    "macos/Runner/Configs/AppInfo.xcconfig",
+    ("PRODUCT_NAME = FluffyChat", "PRODUCT_NAME = Stormchat"),
+    ("im.fluffychat.app", SCHEME),
+)
+edit("macos/Runner/Info.plist", ("FluffyChat", "Stormchat"))
+edit("macos/Runner.xcodeproj/project.pbxproj", ("PRODUCT_BUNDLE_IDENTIFIER = im.fluffychat.app;", f"PRODUCT_BUNDLE_IDENTIFIER = {SCHEME};"))
 edit("lib/utils/start_push_foreground_service.dart", ("'FluffyChat'", "'Stormchat'"))
 edit("lib/pages/bootstrap/view_model/bootstrap_view_model.dart", ("FluffyChat-Recovery-Key", "Stormchat-Recovery-Key"))
 edit(
