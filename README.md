@@ -28,10 +28,11 @@ it isn't a fork. `UPSTREAM` is the fluffychat version, and `prepare.sh` makes `b
 - `patches/mac.patch` is the rest:
   - no sandbox, as it couldn't reach stormipc's sockets from in one
   - closing the window doesn't quit it, and app nap's off, or there'd be no notifications. chezmoi's `com.jujhaarb.stormchat` starts it at login, hidden
+  - no title bar, as the space is how it's opened and closed
   - its database key is in the login keychain. the newer one is only for apps signed by an apple team
   - its database is in `~/Library/Application Support`, not loose in `~/Library`
 - it's built here and not by ci, as only this mac can sign it
-- it floats in stormrift, by a rule in chezmoi's rift config
+- it opens over whatever workspace i'm on, blurred behind it: one of stormd's spaces (`docs/stormd.md` in stormtools), and stormrift leaves it alone. right ⌘ `o c`, again hides it
 
 ## updating
 

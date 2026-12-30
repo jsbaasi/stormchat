@@ -346,3 +346,24 @@ index 9f0b3b4..97c1f6d 100644
 -	<array/>
  </dict>
  </plist>
+diff --git a/macos/Runner/MainFlutterWindow.swift b/macos/Runner/MainFlutterWindow.swift
+index 3cc05eb..dcbeea8 100644
+--- a/macos/Runner/MainFlutterWindow.swift
++++ b/macos/Runner/MainFlutterWindow.swift
+@@ -6,10 +6,16 @@ class MainFlutterWindow: NSWindow {
+     let flutterViewController = FlutterViewController()
+     let windowFrame = self.frame
+     self.contentViewController = flutterViewController
++    // no title bar. stormd puts it in a space of its own, and closes that
++    self.styleMask.remove(.titled)
+     self.setFrame(windowFrame, display: true)
+ 
+     RegisterGeneratedPlugins(registry: flutterViewController)
+ 
+     super.awakeFromNib()
+   }
++
++  // macOS says no for one with no title bar, so it'd take no typing
++  override var canBecomeKey: Bool { true }
++  override var canBecomeMain: Bool { true }
+ }
