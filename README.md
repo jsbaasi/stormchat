@@ -1,6 +1,6 @@
 # stormchat
 
-[fluffychat](https://github.com/krille-chan/fluffychat) for android and the mac with the look of [design.stormblessed.fr](https://design.stormblessed.fr), set to sign in to my matrix server. in f-droid from `https://stormblessed.fr/fdroid`
+[fluffychat](https://github.com/krille-chan/fluffychat) for android with the look of [design.stormblessed.fr](https://design.stormblessed.fr), set to sign in to my matrix server. in f-droid from `https://stormblessed.fr/fdroid`
 
 ## why
 
@@ -22,17 +22,7 @@ it isn't a fork. `UPSTREAM` is the fluffychat version, and `prepare.sh` makes `b
 
 ## on the mac
 
-`./mac.sh` builds it, signs it with `stormtools-sign` and puts it in `/Applications`. it needs xcode, cocoapods and my chezmoi's `stormtools-sign`, and gets the flutter version upstream pins into `~/.local/share/flutter` by itself
-
-- its notifications go to stormstate and not macOS, which my focus mode hides (`docs/stormstate.md` in stormtools). `overlay/lib/utils/stormipc.dart` raises one for each room, clears it when the room's read on any device, and answers when stormstate asks for a room to be opened or read. if stormstate isn't there, macOS gets it as upstream does
-- `patches/mac.patch` is the rest:
-  - no sandbox, as it couldn't reach stormipc's sockets from in one
-  - closing the window doesn't quit it, and app nap's off, or there'd be no notifications. chezmoi's `com.jujhaarb.stormchat` starts it at login, hidden
-  - no title bar, as the space is how it's opened and closed
-  - its database key is in the login keychain. the newer one is only for apps signed by an apple team
-  - its database is in `~/Library/Application Support`, not loose in `~/Library`
-- it's built here and not by ci, as only this mac can sign it
-- it opens over whatever workspace i'm on, blurred behind it: one of stormd's spaces (`docs/stormd.md` in stormtools), and stormrift leaves it alone. right ⌘ `o c`, again hides it
+it was this too for a day (2026-12-30). now it's `stormchat` in my stormtools, which is chat.stormblessed.fr in a window: fluffychat has no video rooms
 
 ## updating
 
