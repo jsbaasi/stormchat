@@ -2,7 +2,7 @@ Categories:
   - Chat
 License: AGPL-3.0-or-later
 AuthorName: jsbaasi
-SourceCode: https://github.com/jsbaasi/stormchat
+SourceCode: https://github.com/stormrepos/stormchat
 Name: Stormchat
 Summary: Matrix chat for chat.stormblessed.fr
 Description: |-

@@ -20,7 +20,7 @@ def edit(path, *changes):
 
 
 SITE = "https://chat.stormblessed.fr"
-SOURCE = "https://github.com/jsbaasi/stormchat"
+SOURCE = "https://github.com/stormrepos/stormchat"
 SCHEME = "fr.stormblessed.chat"
 
 edit(
@@ -31,7 +31,7 @@ edit(
     ("'im.fluffychat'", f"'{SCHEME}'"),
     ("'chat.fluffy.fluffychat'", f"'{SCHEME}'"),
     ("https://github.com/krille-chan/fluffychat", SOURCE),
-    ("/krille-chan/fluffychat/issues/new", "/jsbaasi/stormchat/issues/new"),
+    ("/krille-chan/fluffychat/issues/new", "/stormrepos/stormchat/issues/new"),
     ("https://fluffychat.im/changelog/", f"{SOURCE}/commits"),
     ("double borderRadius = 18.0", "double borderRadius = 0"),
     ("double spaceBorderRadius = 11.0", "double spaceBorderRadius = 0"),
