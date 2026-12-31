@@ -1,5 +1,5 @@
 # builds stormchat, and on main signs it and publishes it to the f-droid repo at
-# https://stormblessed.fr/fdroid (jsbaasi/fdroid on github pages), the same way stormreader does
+# https://fdroid.stormblessed.fr (stormrepos/fdroid on github pages), the same way stormreader does
 name: build
 
 on:
@@ -23,7 +23,7 @@ defaults:
 env:
   GRADLE_OPTS: -Dorg.gradle.caching=true
   APP_ID: fr.stormblessed.chat
-  SITE_REPO: jsbaasi/fdroid
+  SITE_REPO: stormrepos/fdroid
 
 jobs:
   build:

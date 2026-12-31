@@ -1,7 +1,7 @@
-# fdroidserver config for the repo published at stormblessed.fr/fdroid.
+# fdroidserver config for the repo published at fdroid.stormblessed.fr.
 # CI copies this into a work folder beside the published repo and runs
 # `fdroid update`; secrets come from the environment.
-repo_url: https://stormblessed.fr/fdroid/repo
+repo_url: https://fdroid.stormblessed.fr/repo
 repo_name: jsbaasi
 repo_description: >-
   Apps by jsbaasi, built and signed by GitHub Actions from their source

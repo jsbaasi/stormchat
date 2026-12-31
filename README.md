@@ -1,6 +1,6 @@
 # stormchat
 
-[fluffychat](https://github.com/krille-chan/fluffychat) for android with the look of [design.stormblessed.fr](https://design.stormblessed.fr), set to sign in to my matrix server. in f-droid from `https://stormblessed.fr/fdroid`
+[fluffychat](https://github.com/krille-chan/fluffychat) for android with the look of [design.stormblessed.fr](https://design.stormblessed.fr), set to sign in to my matrix server. in f-droid from `https://fdroid.stormblessed.fr`
 
 ## why
 
@@ -35,7 +35,7 @@ it was this too for a day (2026-12-30). now it's `stormchat` in my stormtools, w
 - a push to main that changes what the app's made of tests, signs and publishes it (`paths` in `.github/workflows/build.yml`), the version code is the run number. a new file the app needs has to be added there
 - run by hand on a branch, it builds and publishes nothing
 - gradle's work is kept between runs, which halved the build (11 minutes to 6, 2026-12-30)
-- `jsbaasi/fdroid` is shared with stormreader, `fdroid/publish.sh` adds to what's there. its `config.yml` is a copy of stormreader's
+- `stormrepos/fdroid` is shared with stormreader, `fdroid/publish.sh` adds to what's there. its `config.yml` is a copy of stormreader's
 - github takes 100 MB a file, so it's 64 bit arm only and its native libraries are compressed. the build stops if it's over
 - signing key: `Stormchat release key` in rbw, the notes are the `.p12` in base64. without it the app on my phone can't be updated, only reinstalled
 - this repo is public as the licence (agpl) asks for the source of a published build
